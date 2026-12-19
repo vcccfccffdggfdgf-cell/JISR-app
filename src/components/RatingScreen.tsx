@@ -95,7 +95,7 @@ export const RatingScreen: React.FC = () => {
             className="text-sm font-semibold text-[#1D4ED8] inline-flex items-center gap-1.5 hover:underline cursor-pointer"
           >
             <Gift className="w-4 h-4 text-[#B45309]" />
-            <span>{pick(lang, 'إرسال هدية شكر حقيقية عبر Stripe', 'Send a real USD thank-you gift via Stripe')}</span>
+            <span>{pick(lang, 'إرسال هدية شكر', 'Send a thank-you gift')}</span>
           </button>
         </div>
       )}

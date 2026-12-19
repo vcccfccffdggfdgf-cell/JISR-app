@@ -2,17 +2,14 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   Ban,
   CheckCircle2,
-  Plus,
   Send,
   ShieldCheck,
-  Trash2,
   XCircle,
 } from 'lucide-react';
 import {
   Membership,
   PaymentRecord,
   ReportRecord,
-  SponsorRecord,
   SupervisorApplication,
   SupervisorMessage,
   formatRelativeTime,
@@ -25,26 +22,17 @@ import { getApprovalLabel, getRoleLabel, pick } from '../i18n/translations';
 export const SupervisorPanel: React.FC = () => {
   const { lang, user, activeNeighborhood, notify } = useJisr();
   const [tab, setTab] = useState<
-    'approvals' | 'inbox' | 'reports' | 'members' | 'applications' | 'sponsors' | 'payments'
+    'approvals' | 'inbox' | 'reports' | 'members' | 'applications' | 'payments'
   >('approvals');
 
   const [memberships, setMemberships] = useState<(Membership & { isBlocked?: boolean; helpsCompleted?: number })[]>([]);
   const [messages, setMessages] = useState<SupervisorMessage[]>([]);
   const [reports, setReports] = useState<ReportRecord[]>([]);
   const [applications, setApplications] = useState<SupervisorApplication[]>([]);
-  const [sponsors, setSponsors] = useState<SponsorRecord[]>([]);
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [selectedResidentId, setSelectedResidentId] = useState<number | null>(null);
   const [replyText, setReplyText] = useState('');
   const [loading, setLoading] = useState(false);
-
-  // Sponsor form
-  const [sType, setSType] = useState<'ad' | 'charity'>('ad');
-  const [sName, setSName] = useState('');
-  const [sCategory, setSCategory] = useState('');
-  const [sHeadline, setSHeadline] = useState('');
-  const [sDescription, setSDescription] = useState('');
-  const [sUrl, setSUrl] = useState('');
 
   const loadDashboard = useCallback(async () => {
     if (!activeNeighborhood) return;
@@ -57,7 +45,6 @@ export const SupervisorPanel: React.FC = () => {
         setMessages(d.messages || []);
         setReports(d.reports || []);
         setApplications(d.applications || []);
-        setSponsors(d.sponsors || []);
         setPayments(d.payments || []);
       }
     } finally {
@@ -138,37 +125,6 @@ export const SupervisorPanel: React.FC = () => {
       setReplyText('');
       await loadDashboard();
     }
-  };
-
-  const addSponsor = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeNeighborhood) return;
-    const res = await authFetch('/api/supervisor/sponsors', {
-      method: 'POST',
-      body: JSON.stringify({
-        neighborhoodId: activeNeighborhood.id,
-        sponsorType: sType,
-        name: sName.trim(),
-        category: sCategory.trim(),
-        headline: sHeadline.trim(),
-        description: sDescription.trim(),
-        contactUrl: sUrl.trim() || null,
-      }),
-    });
-    if (res.ok) {
-      setSName('');
-      setSCategory('');
-      setSHeadline('');
-      setSDescription('');
-      setSUrl('');
-      await loadDashboard();
-      notify(pick(lang, 'تمت إضافة الشريك / الإعلان', 'Sponsor published'), undefined, 'green');
-    }
-  };
-
-  const deleteSponsor = async (id: number) => {
-    const res = await authFetch(`/api/supervisor/sponsors/${id}`, { method: 'DELETE' });
-    if (res.ok) await loadDashboard();
   };
 
   const pendingMembers = memberships.filter((m) => m.approvalStatus === 'pending');
@@ -468,99 +424,6 @@ export const SupervisorPanel: React.FC = () => {
               </div>
             ))
           )}
-        </div>
-      )}
-
-      {tab === 'sponsors' && (
-        <div className="space-y-5">
-          <form onSubmit={addSponsor} className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4">
-            <h2 className="text-base font-bold text-[#0F213B] inline-flex items-center gap-2">
-              <Plus className="w-4 h-4" />
-              <span>{pick(lang, 'إضافة إعلان محلي أو شريك خيري', 'Add Local Sponsor or Charity Partner')}</span>
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select
-                value={sType}
-                onChange={(e) => setSType(e.target.value as 'ad' | 'charity')}
-                className="min-h-[40px] px-3 rounded-lg border border-[#CBD5E1] text-sm"
-              >
-                <option value="ad">{pick(lang, 'إعلان محلي خفيف', 'Light Local Ad')}</option>
-                <option value="charity">{pick(lang, 'شريك خيري / مجتمعي', 'Charity Partner')}</option>
-              </select>
-              <input
-                type="text"
-                required
-                value={sName}
-                onChange={(e) => setSName(e.target.value)}
-                placeholder={pick(lang, 'اسم المتجر أو الجمعية', 'Organization / business name')}
-                className="min-h-[40px] px-3 rounded-lg border border-[#CBD5E1] text-sm"
-              />
-              <input
-                type="text"
-                required
-                value={sCategory}
-                onChange={(e) => setSCategory(e.target.value)}
-                placeholder={pick(lang, 'التصنيف (صيدلية، بقالة...)', 'Category (Pharmacy, Bakery...)')}
-                className="min-h-[40px] px-3 rounded-lg border border-[#CBD5E1] text-sm"
-              />
-              <input
-                type="url"
-                value={sUrl}
-                onChange={(e) => setSUrl(e.target.value)}
-                placeholder="https://example.org"
-                className="min-h-[40px] px-3 rounded-lg border border-[#CBD5E1] text-sm"
-              />
-              <input
-                type="text"
-                required
-                value={sHeadline}
-                onChange={(e) => setSHeadline(e.target.value)}
-                placeholder={pick(lang, 'عنوان موجز', 'Short headline')}
-                className="sm:col-span-2 min-h-[40px] px-3 rounded-lg border border-[#CBD5E1] text-sm"
-              />
-              <textarea
-                rows={2}
-                required
-                value={sDescription}
-                onChange={(e) => setSDescription(e.target.value)}
-                placeholder={pick(lang, 'وصف العرض أو الشراكة...', 'Offer or partnership details...')}
-                className="sm:col-span-2 p-3 rounded-lg border border-[#CBD5E1] text-sm"
-              />
-            </div>
-            <button
-              type="submit"
-              className="min-h-[40px] px-5 rounded-lg bg-[#0F213B] text-white text-sm font-semibold cursor-pointer"
-            >
-              {pick(lang, 'نشر الشريك', 'Publish Sponsor')}
-            </button>
-          </form>
-
-          <div className="bg-white border border-[#E2E8F0] rounded-xl divide-y divide-[#E2E8F0]">
-            {sponsors.length === 0 ? (
-              <p className="p-8 text-center text-sm text-[#55657D]">
-                {pick(lang, 'لا يوجد رعاة أو شركاء مضافون بعد.', 'No sponsors configured yet.')}
-              </p>
-            ) : (
-              sponsors.map((s) => (
-                <div key={s.id} className="p-5 flex items-center justify-between gap-4">
-                  <div>
-                    <div className="font-bold text-sm text-[#0F213B]">
-                      {s.name} · <span className="font-normal text-[#55657D]">{s.sponsorType}</span>
-                    </div>
-                    <div className="text-xs text-[#55657D]">{s.headline}</div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void deleteSponsor(s.id)}
-                    className="p-2 text-[#B91C1C] cursor-pointer"
-                    aria-label="Delete sponsor"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
         </div>
       )}
 

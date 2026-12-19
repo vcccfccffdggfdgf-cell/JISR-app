@@ -127,8 +127,8 @@ export const REWARD_SHOP: RewardItemDef[] = [
     durationDays: 3,
     nameAr: 'Jisr Plus مجاناً (3 أيام)',
     nameEn: 'Free Jisr Plus (3 Days)',
-    descAr: 'أولوية الطلبات، إرفاق الصور، وتجربة بلا إعلانات لمدة 3 أيام.',
-    descEn: 'Priority feed placement, photos, and ad-free experience for 3 days.',
+    descAr: 'أولوية الطلبات وإرفاق الصور لمدة 3 أيام.',
+    descEn: 'Priority feed placement and photo uploads for 3 days.',
   },
   {
     id: 'plus_7d',

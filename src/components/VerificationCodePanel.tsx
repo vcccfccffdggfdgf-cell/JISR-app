@@ -191,25 +191,25 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
     if (!verificationCode) return null;
     return (
       <>
-        <section className="bg-[#ECFDF5] border border-[#86EFAC] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 jisr-senior-card">
+        <section className="bg-white border border-[#E5E7EB] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 jisr-senior-card">
           <div className="space-y-2 flex-1">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#15803D]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#15803D]">
               <ShieldCheck className="w-4 h-4" />
               <span>
-                {pick(lang, 'رمز تأكيد المساعدة الحضوري (خاص بك)', 'Private In-Person Confirmation Code')}
+                {pick(lang, 'رمز تأكيد التسليم (خاص بك)', 'Private handoff code')}
               </span>
             </div>
-            <p className="text-sm text-[#14532D] leading-relaxed">
+            <p className="text-sm text-[#475569]">
               {pick(
                 lang,
-                'عندما يُنجز المتطوع المساعدة أمامك، أرِه هذا الرمز أو الـ QR ليؤكدها فيحصل كلاكما على نقاط خير ومكافآت!',
-                'Once your neighbor finishes helping you in person, show them this code or QR so both of you earn Karma rewards!',
+                'أرِ هذا الرمز أو الـ QR للمتطوع عند إتمام المساعدة أمامك.',
+                'Show this PIN or QR when your neighbor finishes in person.',
               )}
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <div
                 dir="ltr"
-                className="px-5 py-2.5 rounded-xl bg-white border-2 border-[#15803D] text-3xl sm:text-4xl font-bold tracking-[0.28em] text-[#0F213B] tabular-nums"
+                className="px-5 py-2.5 rounded-xl bg-[#F7F8FA] border border-[#CBD5E1] text-3xl sm:text-4xl font-bold tracking-[0.28em] text-[#0F172A] tabular-nums"
               >
                 {verificationCode}
               </div>
@@ -219,7 +219,7 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
                   navigator.clipboard?.writeText(verificationCode).catch(() => {});
                   notify(pick(lang, 'تم نسخ الرمز', 'Code copied'), verificationCode, 'green');
                 }}
-                className="min-h-[42px] px-3.5 rounded-lg bg-white border border-[#86EFAC] text-xs font-bold text-[#15803D] inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#0F172A] text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Copy className="w-4 h-4" />
                 <span>{pick(lang, 'نسخ', 'Copy')}</span>
@@ -228,10 +228,10 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setQrZoomed(true)}
-                  className="min-h-[42px] px-3.5 rounded-lg bg-white border border-[#86EFAC] text-xs font-bold text-[#0F213B] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#0F172A] text-xs font-semibold text-[#0F172A] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Maximize2 className="w-4 h-4" />
-                  <span>{pick(lang, 'تكبير QR', 'Zoom QR')}</span>
+                  <span>{pick(lang, 'تكبير', 'Zoom')}</span>
                 </button>
               )}
             </div>
@@ -241,7 +241,7 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
             <button
               type="button"
               onClick={() => setQrZoomed(true)}
-              className="w-32 h-32 p-2 bg-white border border-[#86EFAC] rounded-xl shrink-0 self-center cursor-pointer hover:shadow-md transition-shadow"
+              className="w-28 h-28 p-2 bg-white border border-[#E5E7EB] rounded-2xl shrink-0 self-center cursor-pointer hover:shadow-sm transition-shadow"
               aria-label="Zoom QR code"
             >
               <img src={qrDataUrl} alt="Verification QR" className="w-full h-full object-contain" />
@@ -278,44 +278,38 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
 
   // Volunteer Verification Entry
   return (
-    <section className="bg-[#FFFBEB] border border-[#FCD34D] rounded-xl p-5 space-y-4 jisr-senior-card">
-      <div className="space-y-1">
-        <div className="inline-flex items-center gap-2 text-xs font-bold text-[#92400E]">
-          <QrCode className="w-4 h-4" />
-          <span>
-            {pick(
-              lang,
-              'أكّد المساعدة أمام جارك واكسب +50 نقطة خير ومزايا!',
-              'Confirm in front of your neighbor to earn +50 Karma!',
-            )}
-          </span>
+    <section className="bg-white border border-[#E5E7EB] rounded-2xl p-5 space-y-3.5 jisr-senior-card">
+      <div className="space-y-0.5">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
+          <QrCode className="w-4 h-4 text-[#64748B]" />
+          <span>{pick(lang, 'تأكيد التسليم أمام جارك', 'Confirm handoff in person')}</span>
         </div>
-        <p className="text-sm text-[#78350F]">
+        <p className="text-xs sm:text-sm text-[#64748B]">
           {pick(
             lang,
-            'اطلب من صاحب الطلب إظهار رمز الـ 4 أرقام أو رمز QR، ثم أدخله أو امسحه هنا لتفعيل المكافأة فوراً.',
-            'Ask the requester to show their 4-digit PIN or QR code, then enter or scan it here.',
+            'أدخل الرمز المكون من 4 أرقام أو امسح رمز QR.',
+            'Enter the 4-digit code or scan the QR shown by your neighbor.',
           )}
         </p>
       </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs font-semibold text-[#B91C1C]">
+        <div className="p-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-xs font-semibold text-[#B91C1C]">
           {error}
         </div>
       )}
 
       {scannerOpen && (
-        <div className="relative rounded-xl overflow-hidden bg-black max-w-sm mx-auto">
+        <div className="relative rounded-2xl overflow-hidden bg-black max-w-sm mx-auto">
           <video ref={videoRef} playsInline muted className="w-full h-56 object-cover" />
           <canvas ref={canvasRef} className="hidden" />
           <button
             type="button"
             onClick={stopCamera}
-            className="absolute top-2 end-2 min-h-[34px] px-3 rounded-lg bg-white/95 text-[#0F213B] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+            className="absolute top-2 end-2 min-h-[34px] px-3 rounded-lg bg-white/95 text-[#0F172A] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
-            <span>{pick(lang, 'إغلاق الكاميرا', 'Stop')}</span>
+            <span>{pick(lang, 'إغلاق', 'Close')}</span>
           </button>
         </div>
       )}
@@ -329,30 +323,30 @@ export const VerificationCodePanel: React.FC<VerificationCodePanelProps> = ({
           value={pinInput}
           onChange={(e) => setPinInput(e.target.value.replace(/\D/g, '').slice(0, 4))}
           placeholder="0000"
-          className="w-36 min-h-[46px] px-3 rounded-lg bg-white border-2 border-[#D97706] text-center text-xl font-bold tracking-[0.25em] text-[#0F213B] tabular-nums"
+          className="w-32 min-h-[44px] px-3 rounded-xl bg-[#F7F8FA] border border-[#CBD5E1] text-center text-xl font-bold tracking-[0.25em] text-[#0F172A] tabular-nums"
         />
         <button
           type="button"
           disabled={busy || pinInput.length !== 4}
           onClick={() => void submitPin(pinInput)}
-          className="min-h-[46px] px-5 rounded-lg bg-[#15803D] hover:bg-[#166534] disabled:opacity-50 text-white text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          className="min-h-[44px] px-5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-45 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
         >
           <CheckCircle2 className="w-4 h-4" />
-          <span>{busy ? pick(lang, 'جارٍ التأكيد...', 'Verifying...') : pick(lang, 'تأكيد بالرمز', 'Verify Code')}</span>
+          <span>{busy ? pick(lang, 'جارٍ التأكيد...', 'Verifying...') : pick(lang, 'تأكيد', 'Verify')}</span>
         </button>
 
         <button
           type="button"
           onClick={() => (scannerOpen ? stopCamera() : void startCameraScan())}
-          className="min-h-[46px] px-4 rounded-lg bg-white border border-[#D97706] text-[#92400E] text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+          className="min-h-[44px] px-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#0F172A] text-[#0F172A] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
         >
           <Camera className="w-4 h-4" />
           <span>{pick(lang, 'مسح QR', 'Scan QR')}</span>
         </button>
 
-        <label className="min-h-[46px] px-4 rounded-lg bg-white border border-[#CBD5E1] text-[#0F213B] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+        <label className="min-h-[44px] px-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#0F172A] text-[#0F172A] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
           <Upload className="w-4 h-4" />
-          <span>{pick(lang, 'صورة QR', 'QR Image')}</span>
+          <span>{pick(lang, 'صورة', 'Image')}</span>
           <input type="file" accept="image/*" onChange={scanFromImage} className="hidden" />
         </label>
       </div>

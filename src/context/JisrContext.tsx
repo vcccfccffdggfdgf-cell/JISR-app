@@ -715,10 +715,10 @@ export const JisrProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         await Promise.all([refreshMe(true), refreshNeighborhoodData()]);
         triggerCelebration({
-          titleAr: 'مبروك! تم توثيق المساعدة حضورياً 🎉',
-          titleEn: 'Verified In Person!',
-          subtitleAr: `أحسنت! حصلت على +${data.karmaEarned} نقطة خير${data.streak >= 3 ? ` (سلسلة ${data.streak} مساعدات!)` : ''} وحصل جارك على +${data.requesterKarma} نقطة شكر.`,
-          subtitleEn: `Awesome! You earned +${data.karmaEarned} Karma${data.streak >= 3 ? ` (${data.streak}-help streak!)` : ''} and your neighbor earned +${data.requesterKarma} thank-you Karma.`,
+          titleAr: 'تم تأكيد المساعدة',
+          titleEn: 'Help verified',
+          subtitleAr: `شكراً لمساعدتك. أُضيفت +${data.karmaEarned} نقطة شكر لحسابك و+${data.requesterKarma} لجارك.`,
+          subtitleEn: `Thank you. +${data.karmaEarned} thank-you points added for you and +${data.requesterKarma} for your neighbor.`,
           karmaEarned: data.karmaEarned,
           newBadges: data.newBadges || [],
           newLevel: data.newLevel ?? null,
@@ -751,10 +751,10 @@ export const JisrProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
         await Promise.all([refreshMe(true), refreshNeighborhoodData()]);
         triggerCelebration({
-          titleAr: `أُرسلت هديتك الرقمية ${data.gift?.emoji || '🎁'}`,
-          titleEn: `Digital Gift Sent ${data.gift?.emoji || ''}`,
-          subtitleAr: `وصلت هدية «${data.gift?.labelAr || ''}» لجارك وحصل على +10 نقاط تقدير!`,
-          subtitleEn: `Your "${data.gift?.labelEn || ''}" arrived with +10 appreciation Karma!`,
+          titleAr: `تم إرسال الشكر ${data.gift?.emoji || ''}`,
+          titleEn: `Thank-you sent ${data.gift?.emoji || ''}`,
+          subtitleAr: `وصلت بطاقة «${data.gift?.labelAr || ''}» إلى جارك.`,
+          subtitleEn: `Your "${data.gift?.labelEn || ''}" note was delivered.`,
           newBadges: data.newBadges || [],
           accent: 'gold',
         });
