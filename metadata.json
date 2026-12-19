@@ -1,0 +1,6 @@
+{
+  "name": "جسر",
+  "description": "منصة تكافل اجتماعي تربط بين المحتاجين لمساعدة يومية بسيطة في الحي وبين المتطوعين المستعدين للعطاء.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
